@@ -13,7 +13,7 @@ then
     uwsm app -- waybar -c ~/.config/waybar/config-hypr-1 -s ~/.config/waybar/style-hypr.css &
     uwsm app -- waybar -c ~/.config/waybar/config-hypr-2 -s ~/.config/waybar/style-hypr.css &
 else
-    uwsm app -- waybar -c ~/.config/waybar/config-sway -s ~/.config/waybar/style-sway.css &
+    waybar &
 fi
 
 uwsm app -- swaync-client -R;
