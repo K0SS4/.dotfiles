@@ -1,0 +1,109 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36, // Waybar height (to be removed for auto height)
+    "margin-left": 5,
+    "margin-right": 5,
+    "margin-top": 5,
+    // Choose the order of the modules
+    "modules-left": ["niri/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["custom/power", "custom/cputemp", "custom/gputemp", "pulseaudio", "cpu", "memory", "custom/notification", "custom/pacman", "tray"],
+    "tray": {
+        "icon-size": 18,
+        "spacing": 10
+    },
+    "clock": {
+        "format": " {:%d %b    %H:%M}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "timezone": "Europe/Warsaw",
+        "interval": 30
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false,
+        "interval": 10
+    },
+    "memory": {
+        "format": "{}% ",
+        "tooltip-format": "{used:0.1f}/{total:0.1f} GB",
+        "interval": 10
+    },
+    "battery": {
+        "interval": 120,
+        "states": {
+            "good": 95,
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-icons": ["", "", "", "", ""]
+    },
+    //"network": {
+    //    "interval": 3,
+    //    //"interface": "enp1s0", // (Optional) To force the use of this interface
+    //    "format": "{bandwidthDownBytes}   {bandwidthUpBytes} ",
+    //    "tooltip-format": "{ifname} - {ipaddr}",
+    //},
+    "pulseaudio": {
+        "scroll-step": 5, // %, can be a float
+        "format": "{volume}% <span size='16pt' rise='-2000'>{icon}</span>",
+        "format-muted": "<span size='16pt' rise='-2000'></span>",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+    "custom/pacman": {
+        "format": "{icon}{0}",
+        "on-click": "alacritty -e paru -Syu; pkill -SIGRTMIN+8 waybar", // update system
+        "return-type": "json",
+        "format-icons": {
+          "pending-updates": " ",
+          "updated": ""
+        },
+        "exec-if": "which waybar-updates",
+        "exec": "waybar-updates"
+    },
+    "custom/gputemp": {
+        "exec": "$HOME/.config/polybar/scripts/gputemp",
+        "exec-if": "exit 0",
+        "interval": 3,
+        "format": "{} "
+    },
+    "custom/cputemp": {
+        "exec": "$HOME/.config/polybar/scripts/cputemp",
+        "exec-if": "exit 0",
+        "interval": 3,
+        "format": "{} "
+    },
+    "custom/power": {
+        "exec": "$HOME/.power.sh",
+        "exec-if": "exit 0",
+        "interval": 6,
+        "format": "{} "
+    },
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{} {icon}",
+        "format-icons": {
+            "notification": "<span foreground='red'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='red'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited-notification": "<span foreground='red'><sup></sup></span>",
+            "inhibited-none": "",
+            "dnd-inhibited-notification": "<span foreground='red'><sup></sup></span>",
+            "dnd-inhibited-none": ""
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "sleep .1 && swaync-client -t -sw",
+        "on-click-right": "sleep .1 && swaync-client -d -sw",
+        "on-click-middle": "sleep .1 && swaync-client -C",
+        "escape": true
+  },
+}
